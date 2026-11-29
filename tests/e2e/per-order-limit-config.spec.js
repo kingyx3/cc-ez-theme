@@ -28,12 +28,13 @@ const CONFIGURED = Object.fromEntries(
   [...CONFIG.matchAll(ROW)].map(([, handle, maximum]) => [handle.toLowerCase(), Number(maximum)])
 );
 
-const BUNDLE_ADDON = 'exclusive-add-on-mtg-star-trek-beam-me-up-bundle';
-const COMBO_ADDON = 'exclusive-add-on-mtg-star-trek-play-booster-box-plus-beam-me-up-bundle-combo';
-const BUNDLE = 'mtg-trk-bmb-en';
-const COMBO = 'cc-bdl-trk-beammeupandplay-en';
-// Only the combo add-on is limited; both Beam Me Up Bundles and the regular combo are not.
-const UNLIMITED = [BUNDLE_ADDON, BUNDLE, COMBO];
+// The Star Trek Beam Me Up listings, regular and exclusive add-on, are all unlimited.
+const STAR_TREK_UNLIMITED = [
+  'exclusive-add-on-mtg-star-trek-beam-me-up-bundle',
+  'exclusive-add-on-mtg-star-trek-play-booster-box-plus-beam-me-up-bundle-combo',
+  'mtg-trk-bmb-en',
+  'cc-bdl-trk-beammeupandplay-en',
+];
 
 /** Mirrors the Liquid pass: one rule per row, cart counted by handle. */
 const orderLimits = (cart) => ({
@@ -97,38 +98,21 @@ const checkoutViolation = (page, totals) => page.evaluate(
   totals
 );
 
-test.describe('Star Trek per-order limits', () => {
-  test('the config publishes 6 for the combo add-on only', () => {
-    expect(CONFIGURED[COMBO_ADDON]).toBe(6);
-    for (const handle of UNLIMITED) expect(CONFIGURED).not.toHaveProperty(handle);
+test.describe('Star Trek Beam Me Up listings', () => {
+  test('the config publishes no per-order row for any of them', () => {
+    for (const handle of STAR_TREK_UNLIMITED) expect(CONFIGURED).not.toHaveProperty(handle);
   });
 
-  test('combo add-on: 6 can be added, 7 cannot', async ({ page }) => {
-    const errors = await load(page);
+  test('each can be added 10 at a time and passes checkout', async ({ page }) => {
+    const cart = Object.fromEntries(STAR_TREK_UNLIMITED.map((handle) => [handle, 10]));
+    const errors = await load(page, cart);
 
-    expect(await addToCart(page, COMBO_ADDON, 6)).toEqual({ added: true, message: '' });
-    const over = await addToCart(page, COMBO_ADDON, 7);
-    expect(over.added).toBe(false);
-    expect(over.message).toBe('Maximum 6 units per order.');
-    expect(errors).toEqual([]);
-  });
-
-  test('checkout allows 6 combo add-ons beside any number of bundles and blocks a 7th', async ({ page }) => {
-    await load(page, { [BUNDLE]: 9, [BUNDLE_ADDON]: 9, [COMBO_ADDON]: 6 });
-
-    expect(await checkoutViolation(page, { [BUNDLE]: 9, [BUNDLE_ADDON]: 9, [COMBO_ADDON]: 6 })).toBeNull();
-
-    const comboOver = await checkoutViolation(page, { [BUNDLE]: 9, [BUNDLE_ADDON]: 9, [COMBO_ADDON]: 7 });
-    expect(comboOver).toMatchObject({ handle: COMBO_ADDON, allowedQuantity: 6 });
-  });
-
-  test('both Beam Me Up Bundles and the regular combo stay unlimited per order', async ({ page }) => {
-    await load(page, { [COMBO_ADDON]: 6 });
-
-    for (const handle of UNLIMITED) {
+    for (const handle of STAR_TREK_UNLIMITED) {
       expect(await page.evaluate((h) => window.PerOrderLimits.ruleFor(h), handle)).toBeNull();
       expect(await addToCart(page, handle, 10)).toEqual({ added: true, message: '' });
     }
+    expect(await checkoutViolation(page, cart)).toBeNull();
+    expect(errors).toEqual([]);
   });
 });
 
