@@ -70,9 +70,11 @@ class CustomerOrderLimitTests(unittest.TestCase):
             "MTG-SPM-CBB-JP",
             "CC-BDL-HAPPYHAMPER-EN",
             "CC-BDL-HAPPYHAMPER-EN-PBB",
-            # Star Trek Beam Me Up Bundle, regular and exclusive add-on.
+            # Star Trek Beam Me Up Bundle and combo, regular and exclusive add-on.
             "mtg-trk-bmb-en",
             "exclusive-add-on-mtg-star-trek-beam-me-up-bundle",
+            "cc-bdl-trk-beammeupandplay-en",
+            "exclusive-add-on-mtg-star-trek-play-booster-box-plus-beam-me-up-bundle-combo",
         )
         for handle in unlimited:
             self.assertNotIn(handle, config)
