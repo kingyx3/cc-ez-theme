@@ -30,9 +30,10 @@ const CONFIGURED = Object.fromEntries(
 
 const BUNDLE_ADDON = 'exclusive-add-on-mtg-star-trek-beam-me-up-bundle';
 const COMBO_ADDON = 'exclusive-add-on-mtg-star-trek-play-booster-box-plus-beam-me-up-bundle-combo';
-// The Beam Me Up add-on is limited per account (customer-order-limit-config.liquid).
 const BUNDLE = 'mtg-trk-bmb-en';
 const COMBO = 'cc-bdl-trk-beammeupandplay-en';
+// Only the combo add-on is limited; both Beam Me Up Bundles and the regular combo are not.
+const UNLIMITED = [BUNDLE_ADDON, BUNDLE, COMBO];
 
 /** Mirrors the Liquid pass: one rule per row, cart counted by handle. */
 const orderLimits = (cart) => ({
@@ -97,34 +98,13 @@ const checkoutViolation = (page, totals) => page.evaluate(
 );
 
 test.describe('Star Trek per-order limits', () => {
-  test('the config publishes 6 for the combo add-on and 2 for the regular bundle only', () => {
+  test('the config publishes 6 for the combo add-on only', () => {
     expect(CONFIGURED[COMBO_ADDON]).toBe(6);
-    expect(CONFIGURED[BUNDLE]).toBe(2);
-    // The Beam Me Up add-on is limited per account, not per order.
-    expect(CONFIGURED).not.toHaveProperty(BUNDLE_ADDON);
-    expect(CONFIGURED).not.toHaveProperty(COMBO);
+    for (const handle of UNLIMITED) expect(CONFIGURED).not.toHaveProperty(handle);
   });
 
-  test('regular Beam Me Up Bundle: 2 can be added, 3 cannot', async ({ page }) => {
+  test('combo add-on: 6 can be added, 7 cannot', async ({ page }) => {
     const errors = await load(page);
-
-    expect(await addToCart(page, BUNDLE, 2)).toEqual({ added: true, message: '' });
-    const over = await addToCart(page, BUNDLE, 3);
-    expect(over.added).toBe(false);
-    expect(over.message).toBe('Maximum 2 units per order.');
-    expect(errors).toEqual([]);
-  });
-
-  test('regular Beam Me Up Bundle: with 2 in the cart, one more is blocked', async ({ page }) => {
-    await load(page, { [BUNDLE]: 2 });
-
-    const over = await addToCart(page, BUNDLE, 1);
-    expect(over.added).toBe(false);
-    expect(over.message).toContain('Limit reached: 2 units per order.');
-  });
-
-  test('combo add-on: 6 can be added while the regular bundle is at its limit, 7 cannot', async ({ page }) => {
-    const errors = await load(page, { [BUNDLE]: 2 });
 
     expect(await addToCart(page, COMBO_ADDON, 6)).toEqual({ added: true, message: '' });
     const over = await addToCart(page, COMBO_ADDON, 7);
@@ -133,22 +113,19 @@ test.describe('Star Trek per-order limits', () => {
     expect(errors).toEqual([]);
   });
 
-  test('checkout allows 2 + 6 and blocks one over on either row only', async ({ page }) => {
-    await load(page, { [BUNDLE]: 2, [COMBO_ADDON]: 6 });
+  test('checkout allows 6 combo add-ons beside any number of bundles and blocks a 7th', async ({ page }) => {
+    await load(page, { [BUNDLE]: 9, [BUNDLE_ADDON]: 9, [COMBO_ADDON]: 6 });
 
-    expect(await checkoutViolation(page, { [BUNDLE]: 2, [COMBO_ADDON]: 6 })).toBeNull();
+    expect(await checkoutViolation(page, { [BUNDLE]: 9, [BUNDLE_ADDON]: 9, [COMBO_ADDON]: 6 })).toBeNull();
 
-    const bundleOver = await checkoutViolation(page, { [BUNDLE]: 3, [COMBO_ADDON]: 6 });
-    expect(bundleOver).toMatchObject({ handle: BUNDLE, allowedQuantity: 2 });
-
-    const comboOver = await checkoutViolation(page, { [BUNDLE]: 2, [COMBO_ADDON]: 7 });
+    const comboOver = await checkoutViolation(page, { [BUNDLE]: 9, [BUNDLE_ADDON]: 9, [COMBO_ADDON]: 7 });
     expect(comboOver).toMatchObject({ handle: COMBO_ADDON, allowedQuantity: 6 });
   });
 
-  test('the Beam Me Up add-on and the regular combo stay unlimited per order', async ({ page }) => {
-    await load(page, { [BUNDLE]: 2, [COMBO_ADDON]: 6 });
+  test('both Beam Me Up Bundles and the regular combo stay unlimited per order', async ({ page }) => {
+    await load(page, { [COMBO_ADDON]: 6 });
 
-    for (const handle of [BUNDLE_ADDON, COMBO]) {
+    for (const handle of UNLIMITED) {
       expect(await page.evaluate((h) => window.PerOrderLimits.ruleFor(h), handle)).toBeNull();
       expect(await addToCart(page, handle, 10)).toEqual({ added: true, message: '' });
     }
