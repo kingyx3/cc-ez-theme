@@ -23,14 +23,13 @@ REQUIRE_ENGINE = bool(os.environ.get("CI"))
 # The Star Trek exclusive add-ons are separate listings from the products they
 # duplicate, each limited independently. Rows key on the product handle because
 # that is what every add-to-cart, Buy Now and checkout check looks up.
-# The Beam Me Up add-on is limited per account (customer-order-limit-config), so
-# it has no per-order row; the combo add-on stays at 6 per order.
+# Only the combo add-on is limited (6 per order). The Beam Me Up Bundle, regular
+# and add-on, carries no limit of either kind, and neither does the regular combo.
 TRK_BUNDLE_ADDON = "exclusive-add-on-mtg-star-trek-beam-me-up-bundle"
 TRK_COMBO_ADDON = "exclusive-add-on-mtg-star-trek-play-booster-box-plus-beam-me-up-bundle-combo"
-# The regular Beam Me Up Bundle is limited to 2 per order of its own.
 TRK_BUNDLE = "mtg-trk-bmb-en"
-# The regular combo carries no per-order limit.
 TRK_COMBO = "cc-bdl-trk-beammeupandplay-en"
+TRK_UNLIMITED = (TRK_BUNDLE_ADDON, TRK_BUNDLE, TRK_COMBO)
 
 # Vault Break (Black Friday 2026) per-order limits from Berne's brief: the
 # Marvel Super Heroes Prerelease Kit at 2 per order and the Foundations
@@ -134,24 +133,17 @@ class PerOrderLimitTests(unittest.TestCase):
     def test_star_trek_rows_are_keyed_by_handle(self) -> None:
         config = self.read("snippets/per-order-limit-config.liquid")
 
-        for handle, maximum in ((TRK_COMBO_ADDON, 6), (TRK_BUNDLE, 2)):
-            with self.subTest(handle=handle):
-                self.assertIn(
-                    "{% include 'per-order-limit-row', order_limit_handle: "
-                    f"'{handle}', order_limit_maximum: {maximum} %}}",
-                    config,
-                )
-        for handle in (TRK_BUNDLE_ADDON, TRK_COMBO):
+        self.assertIn(
+            "{% include 'per-order-limit-row', order_limit_handle: "
+            f"'{TRK_COMBO_ADDON}', order_limit_maximum: 6 %}}",
+            config,
+        )
+        # The Beam Me Up Bundles have no per-account limit either.
+        customer = self.read("snippets/customer-order-limit-config.liquid")
+        for handle in TRK_UNLIMITED:
             with self.subTest(handle=handle):
                 self.assertNotIn(f"'{handle}'", config.lower())
-
-        # The Beam Me Up add-on's limit is per account instead.
-        customer = self.read("snippets/customer-order-limit-config.liquid")
-        self.assertIn(
-            "{% include 'customer-order-limit-row', limit_handle: "
-            f"'{TRK_BUNDLE_ADDON}', limit_maximum: 4, limit_refresh: '' %}}",
-            customer,
-        )
+                self.assertNotIn(f"'{handle}'", customer.lower())
 
         # tests/e2e/per-order-limit-config.spec.js runs these rows through the
         # real validator; it only guards anything if CI runs it.
@@ -216,17 +208,14 @@ class PerOrderLimitRenderingTests(unittest.TestCase):
         maximums, cart = self.render([
             {"product": {"handle": TRK_BUNDLE_ADDON}, "sku": "MTG-TRK-BMB-EN-ADDON", "quantity": 4},
             {"product": {"handle": TRK_COMBO_ADDON}, "sku": "CC-BDL-TRK-BEAMMEUPANDPLAY-EN-ADDON", "quantity": 6},
-            {"product": {"handle": TRK_BUNDLE}, "sku": "MTG-TRK-BMB-EN", "quantity": 2},
+            {"product": {"handle": TRK_BUNDLE}, "sku": "MTG-TRK-BMB-EN", "quantity": 9},
             {"product": {"handle": TRK_COMBO}, "sku": "CC-BDL-TRK-BEAMMEUPANDPLAY-EN", "quantity": 9},
         ])
 
         self.assertEqual(maximums[TRK_COMBO_ADDON], 6)
-        self.assertEqual(maximums[TRK_BUNDLE], 2)
-        # Each row's cart count is its own lines only: the add-on's 4 units do
-        # not count against the regular bundle.
+        # The combo add-on's cart count is its own lines only.
         self.assertEqual(cart[TRK_COMBO_ADDON], 6)
-        self.assertEqual(cart[TRK_BUNDLE], 2)
-        for handle in (TRK_BUNDLE_ADDON, TRK_COMBO):
+        for handle in TRK_UNLIMITED:
             with self.subTest(handle=handle):
                 self.assertNotIn(handle, maximums)
 
