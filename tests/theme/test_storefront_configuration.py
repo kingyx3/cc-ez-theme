@@ -27,12 +27,12 @@ class StorefrontConfigurationTests(unittest.TestCase):
             self.editor_settings_path.read_text(encoding="utf-8"),
         )
 
-    def test_header_announcement_promotes_nauctis_preorders(self) -> None:
+    def test_header_announcement_announces_nauctis_preorders(self) -> None:
         header_settings = self.sections["header"]["settings"]
         self.assertTrue(header_settings["message"])
         self.assertEqual(
             header_settings["message_text"],
-            "Get 5% store credit on Nauctis pre-orders · Ends 30 Nov",
+            "Pre-orders for Nauctis are now open!",
         )
         self.assertEqual(
             header_settings["message_link"],
