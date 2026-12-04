@@ -215,15 +215,28 @@ Homepage order is controlled by `content_for_index` in:
 
 The default order is:
 
-1. Best Sellers
-2. [Pre-order] Nauctis: The Sunken Realm
-3. Star Trek Collection
-4. Reality Fracture
-5. The Hobbit Collection
-6. Secrets of Strixhaven
+1. Secret Lair x Dune banner
+2. Best Sellers
+3. [Pre-order] Nauctis: The Sunken Realm
+4. Star Trek Collection
+5. Reality Fracture
+6. The Hobbit Collection
+7. Secrets of Strixhaven
 
 The Marvel Collection section stays defined in settings data but is not in
 `content_for_index`, so it does not render on the homepage.
+
+### Secret Lair x Dune banner
+
+- Section type: `image-with-text`
+- Image: `https://cdn.store-assets.com/s/1441746/f/18279181.jpg`, half width, on
+  the left
+- Copy: "Pre-orders now open", "Secret Lair × Dune", and a line pointing to
+  the *Actually* Everything Bundle, set as inline-styled HTML in `rich_text`
+- Colours: background `#1F0F06`, text `#FBF1E0`
+- Button: `Pre-order now`, linking to `/collections/secret-lair`
+- The section was built in the EasyStore theme editor and copied into the repo,
+  so a deploy does not remove it from the live homepage.
 
 ### Best Sellers
 

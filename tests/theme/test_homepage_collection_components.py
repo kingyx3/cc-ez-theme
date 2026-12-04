@@ -19,9 +19,20 @@ class HomepageCollectionComponentTests(unittest.TestCase):
         )
         cls.homepage = settings["presets"]["editor"]
         cls.sections = cls.homepage["sections"]
+        cls.collection_ids = [
+            section_id
+            for section_id in cls.homepage["content_for_index"]
+            if cls.sections[section_id]["type"] == "featured-collection"
+        ]
+
+    def test_homepage_opens_with_the_dune_banner(self) -> None:
+        banner = self.sections[self.homepage["content_for_index"][0]]
+        self.assertEqual(banner["type"], "image-with-text")
+        self.assertEqual(banner["settings"]["button_link"], "/collections/secret-lair")
+        self.assertIn("Secret Lair &times; Dune", banner["settings"]["rich_text"])
 
     def test_homepage_collection_sections_share_one_component_format(self) -> None:
-        section_ids = self.homepage["content_for_index"]
+        section_ids = self.collection_ids
         self.assertGreaterEqual(len(section_ids), 2)
 
         best_sellers = self.sections[section_ids[0]]
@@ -72,7 +83,7 @@ class HomepageCollectionComponentTests(unittest.TestCase):
                     )
 
     def test_only_the_first_homepage_collection_is_image_prioritized(self) -> None:
-        section_ids = self.homepage["content_for_index"]
+        section_ids = self.collection_ids
         prioritized = [
             section_id
             for section_id in section_ids
@@ -97,7 +108,7 @@ class HomepageCollectionComponentTests(unittest.TestCase):
             self.sections[section_id]["settings"]["title"]: self.sections[section_id][
                 "settings"
             ]["accent_color"]
-            for section_id in self.homepage["content_for_index"]
+            for section_id in self.collection_ids
         }
         self.assertEqual(actual_accents, expected_accents)
 
