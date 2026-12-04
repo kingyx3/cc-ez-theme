@@ -82,18 +82,21 @@ class HomepageCollectionComponentTests(unittest.TestCase):
                         canonical[setting_name],
                     )
 
-    def test_only_the_first_homepage_collection_is_image_prioritized(self) -> None:
-        section_ids = self.collection_ids
+    def test_only_the_top_banner_is_image_prioritized(self) -> None:
+        section_ids = self.homepage["content_for_index"]
         prioritized = [
             section_id
             for section_id in section_ids
-            if self.sections[section_id]["settings"].get(
+            if self.sections[section_id]["settings"].get("eager_image", False)
+            or self.sections[section_id]["settings"].get(
                 "prioritize_initial_images", False
             )
         ]
 
+        # The banner is the first thing on the page, so its image is the one
+        # fetched first; the collections below it load lazily.
         self.assertEqual(prioritized, [section_ids[0]])
-        self.assertEqual(self.sections[section_ids[0]]["settings"]["title"], "Best Sellers")
+        self.assertEqual(self.sections[section_ids[0]]["type"], "image-with-text")
 
     def test_homepage_collections_keep_themed_accent_colors(self) -> None:
         expected_accents = {

@@ -346,7 +346,7 @@ class LargeImagesAreResizedTests(unittest.TestCase):
         self.assertIn('fetchpriority="high"', article)
 
     def test_hero_sections_can_opt_in_to_loading_first(self) -> None:
-        for section in ("image-banner", "slider", "video"):
+        for section in ("image-banner", "image-with-text", "slider", "video"):
             source = read(f"sections/{section}.liquid")
             with self.subTest(section=section):
                 self.assertIn('"id": "eager_image"', source)

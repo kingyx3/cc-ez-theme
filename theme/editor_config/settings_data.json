@@ -167,7 +167,7 @@
             "image_ratio": "square",
             "show_secondary_image": true,
             "swipe_on_mobile": true,
-            "prioritize_initial_images": true,
+            "prioritize_initial_images": false,
             "center_title": true,
             "show_product_info": true,
             "product_bg_color": "rgba(246, 246, 246, 1)"
@@ -297,6 +297,7 @@
         "1796341780931": {
           "settings": {
             "image": "https://cdn.store-assets.com/s/1441746/f/18279181.jpg",
+            "eager_image": true,
             "image_width": "half",
             "subtitle": "",
             "content_title": "",
