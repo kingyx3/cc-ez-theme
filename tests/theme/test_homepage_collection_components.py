@@ -19,9 +19,20 @@ class HomepageCollectionComponentTests(unittest.TestCase):
         )
         cls.homepage = settings["presets"]["editor"]
         cls.sections = cls.homepage["sections"]
+        cls.collection_ids = [
+            section_id
+            for section_id in cls.homepage["content_for_index"]
+            if cls.sections[section_id]["type"] == "featured-collection"
+        ]
+
+    def test_homepage_opens_with_the_dune_banner(self) -> None:
+        banner = self.sections[self.homepage["content_for_index"][0]]
+        self.assertEqual(banner["type"], "image-with-text")
+        self.assertEqual(banner["settings"]["button_link"], "/collections/secret-lair")
+        self.assertIn("Secret Lair &times; Dune", banner["settings"]["rich_text"])
 
     def test_homepage_collection_sections_share_one_component_format(self) -> None:
-        section_ids = self.homepage["content_for_index"]
+        section_ids = self.collection_ids
         self.assertGreaterEqual(len(section_ids), 2)
 
         best_sellers = self.sections[section_ids[0]]
@@ -71,18 +82,21 @@ class HomepageCollectionComponentTests(unittest.TestCase):
                         canonical[setting_name],
                     )
 
-    def test_only_the_first_homepage_collection_is_image_prioritized(self) -> None:
+    def test_only_the_top_banner_is_image_prioritized(self) -> None:
         section_ids = self.homepage["content_for_index"]
         prioritized = [
             section_id
             for section_id in section_ids
-            if self.sections[section_id]["settings"].get(
+            if self.sections[section_id]["settings"].get("eager_image", False)
+            or self.sections[section_id]["settings"].get(
                 "prioritize_initial_images", False
             )
         ]
 
+        # The banner is the first thing on the page, so its image is the one
+        # fetched first; the collections below it load lazily.
         self.assertEqual(prioritized, [section_ids[0]])
-        self.assertEqual(self.sections[section_ids[0]]["settings"]["title"], "Best Sellers")
+        self.assertEqual(self.sections[section_ids[0]]["type"], "image-with-text")
 
     def test_homepage_collections_keep_themed_accent_colors(self) -> None:
         expected_accents = {
@@ -97,7 +111,7 @@ class HomepageCollectionComponentTests(unittest.TestCase):
             self.sections[section_id]["settings"]["title"]: self.sections[section_id][
                 "settings"
             ]["accent_color"]
-            for section_id in self.homepage["content_for_index"]
+            for section_id in self.collection_ids
         }
         self.assertEqual(actual_accents, expected_accents)
 

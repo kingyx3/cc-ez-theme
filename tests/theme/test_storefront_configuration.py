@@ -469,6 +469,7 @@ class StorefrontConfigurationTests(unittest.TestCase):
         self.assertEqual(
             homepage["content_for_index"],
             [
+                "1796341780931",
                 "1667498127486",
                 "1795392000000",
                 "1787270400000",

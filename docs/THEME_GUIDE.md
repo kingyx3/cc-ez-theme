@@ -196,8 +196,8 @@ translated string, a customer's own data - and nothing else.
   grid's image bytes (phones included, where it is never shown).
 - Any image slot that can hold a merchant upload asks for a size with
   `img_url` and a `srcset`; never print `article.image.src` or a setting's raw
-  URL into a large slot. `image-banner`, `slider` and `video` have an
-  `eager_image` setting for the section at the top of a page, which swaps
+  URL into a large slot. `image-banner`, `image-with-text`, `slider` and
+  `video` have an `eager_image` setting for the section at the top of a page, which swaps
   `loading="lazy"` for `eager` + `fetchpriority="high"` so the LCP image is not
   deferred. Leave it off for every other section. A slider slide with a
   separate mobile image stays lazy: both images render, CSS hides one, and an
@@ -215,15 +215,30 @@ Homepage order is controlled by `content_for_index` in:
 
 The default order is:
 
-1. Best Sellers
-2. [Pre-order] Nauctis: The Sunken Realm
-3. Star Trek Collection
-4. Reality Fracture
-5. The Hobbit Collection
-6. Secrets of Strixhaven
+1. Secret Lair x Dune banner
+2. Best Sellers
+3. [Pre-order] Nauctis: The Sunken Realm
+4. Star Trek Collection
+5. Reality Fracture
+6. The Hobbit Collection
+7. Secrets of Strixhaven
 
 The Marvel Collection section stays defined in settings data but is not in
 `content_for_index`, so it does not render on the homepage.
+
+### Secret Lair x Dune banner
+
+- Section type: `image-with-text`
+- Image: `https://cdn.store-assets.com/s/1441746/f/18279181.jpg`, half width, on
+  the left
+- Copy: "Pre-orders now open", "Secret Lair × Dune", and a line pointing to
+  the *Actually* Everything Bundle, set as inline-styled HTML in `rich_text`
+- Colours: background `#1F0F06`, text `#FBF1E0`
+- Button: `Pre-order now`, linking to `/collections/secret-lair`
+- `eager_image` is on: the banner image is the first thing on the page, so it is
+  the one image fetched first
+- The section was built in the EasyStore theme editor and copied into the repo,
+  so a deploy does not remove it from the live homepage.
 
 ### Best Sellers
 
@@ -605,8 +620,10 @@ communicates interaction.
 
 1. Update `content_for_index` in both settings-data files.
 2. Confirm every referenced section key exists.
-3. Keep Best Sellers first (it is the only image-prioritized section) and keep
-   the documented order above in sync.
+3. Only the first homepage section loads its images first: `eager_image` on a
+   banner, or `prioritize_initial_images` on a collection. If you move a
+   section to the top, move that setting with it, and keep the documented
+   order above in sync.
 
 ### Change a collection assignment
 
