@@ -27,16 +27,16 @@ class StorefrontConfigurationTests(unittest.TestCase):
             self.editor_settings_path.read_text(encoding="utf-8"),
         )
 
-    def test_header_announcement_announces_nauctis_preorders(self) -> None:
+    def test_header_announcement_announces_12_12_sale(self) -> None:
         header_settings = self.sections["header"]["settings"]
         self.assertTrue(header_settings["message"])
         self.assertEqual(
             header_settings["message_text"],
-            "Pre-orders for Nauctis are now open!",
+            "Our 12.12 Sale is now live!",
         )
         self.assertEqual(
             header_settings["message_link"],
-            "https://cardboard.sg/collections/nauctis-the-sunken-realm",
+            "https://cardboard.sg/products/12-12-sale-2026",
         )
 
     def test_product_page_does_not_advertise_worldwide_shipping(self) -> None:
