@@ -88,6 +88,12 @@ class PerOrderLimitTests(unittest.TestCase):
             "'mtg-nauctis-preorder-dec26', order_limit_maximum: 1 %}",
             config,
         )
+        # The 12.12 Sale terms page is 1 per order.
+        self.assertIn(
+            "{% include 'per-order-limit-row', order_limit_handle: "
+            "'12-12-sale-2026', order_limit_maximum: 1 %}",
+            config,
+        )
         self.assertNotIn("mystery-booster-commander-edition-booster-pack", config)
         self.assertIn("Adding or changing an order limit is one row", row)
         self.assertIsNone(re.search(r"per_order_limit_\w*_\d", row))
