@@ -612,9 +612,9 @@ class StorefrontConfigurationTests(unittest.TestCase):
         self.assertNotIn("{% continue %}", header)
 
         expected_shortcuts = (
+            ("/collections/marvel-collection", "Marvel Collection"),
             ("/collections/nauctis-the-sunken-realm", "Nauctis"),
             ("/collections/star-trek", "Star Trek"),
-            ("/collections/reality-fracture", "Reality Fracture"),
             ("/collections/secret-lair", "Secret Lair"),
             ("/collections/pokemon", "Pokemon TCG"),
             ("/collections/accessories", "Accessories"),
@@ -638,6 +638,9 @@ class StorefrontConfigurationTests(unittest.TestCase):
             top_links.count('href="/collections/secrets-of-strixhaven"'), 0
         )
         self.assertEqual(top_links.count('href="/collections/the-hobbit"'), 0)
+        self.assertEqual(
+            top_links.count('href="/collections/reality-fracture"'), 0
+        )
         self.assertIn("single source of truth", top_links)
         self.assertIn("navigation_mode == 'mobile'", top_links)
         self.assertIn("menu-drawer__menu-item", top_links)
