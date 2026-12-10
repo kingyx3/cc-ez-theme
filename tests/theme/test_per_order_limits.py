@@ -94,6 +94,16 @@ class PerOrderLimitTests(unittest.TestCase):
             "'12-12-sale-2026', order_limit_maximum: 1 %}",
             config,
         )
+        # Both Marvel Gift free-gift covers are 1 per order.
+        for gift_handle in (
+            "free-gift-avengers-armageddon-1-foil-cover",
+            "free-gift-avengers-armageddon-1-non-foil-cover",
+        ):
+            self.assertIn(
+                "{% include 'per-order-limit-row', order_limit_handle: "
+                f"'{gift_handle}', order_limit_maximum: 1 %}}",
+                config,
+            )
         self.assertNotIn("mystery-booster-commander-edition-booster-pack", config)
         self.assertIn("Adding or changing an order limit is one row", row)
         self.assertIsNone(re.search(r"per_order_limit_\w*_\d", row))
