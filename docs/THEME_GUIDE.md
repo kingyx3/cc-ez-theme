@@ -373,9 +373,9 @@ top-level destinations in a fixed order. They are defined once in
 the desktop and mobile menus:
 
 1. Browse (EasyStore product collection hierarchy)
-2. Nauctis (`/collections/nauctis-the-sunken-realm`)
-3. Star Trek (`/collections/star-trek`)
-4. Reality Fracture (`/collections/reality-fracture`)
+2. Marvel Collection (`/collections/marvel-collection`)
+3. Nauctis (`/collections/nauctis-the-sunken-realm`)
+4. Star Trek (`/collections/star-trek`)
 5. Secret Lair (`/collections/secret-lair`)
 6. Pokemon TCG (`/collections/pokemon`)
 7. Accessories (`/collections/accessories`)
