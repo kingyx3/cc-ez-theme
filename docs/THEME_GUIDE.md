@@ -215,7 +215,7 @@ Homepage order is controlled by `content_for_index` in:
 
 The default order is:
 
-1. Secret Lair x Dune banner
+1. Secret Lair x Marvel banner
 2. Best Sellers
 3. [Pre-order] Nauctis: The Sunken Realm
 4. Star Trek Collection
@@ -226,19 +226,22 @@ The default order is:
 The Marvel Collection section stays defined in settings data but is not in
 `content_for_index`, so it does not render on the homepage.
 
-### Secret Lair x Dune banner
+### Secret Lair x Marvel banner
 
-- Section type: `image-with-text`
-- Image: `https://cdn.store-assets.com/s/1441746/f/18279181.jpg`, half width, on
-  the left
-- Copy: "Pre-orders now open", "Secret Lair × Dune", and a line pointing to
-  the *Actually* Everything Bundle, set as inline-styled HTML in `rich_text`
-- Colours: background `#1F0F06`, text `#FBF1E0`
+- Section type: `image-with-text`, id `1796341780931`
+- Image: `https://cdn.store-assets.com/s/1441746/f/18363331.jpg`
+  (1930 x 1287), half width, on the left
+- Copy: "Secret Lair × Marvel", "Doomsday is here.", and a line offering three
+  drops or all six in one bundle, set as inline-styled HTML in `rich_text`.
+  Subtitle and title are empty.
+- Colours: background `#04150B`, text `#EAF3E2`
 - Button: `Pre-order now`, linking to `/collections/secret-lair`
 - `eager_image` is on: the banner image is the first thing on the page, so it is
   the one image fetched first
-- The section was built in the EasyStore theme editor and copied into the repo,
-  so a deploy does not remove it from the live homepage.
+- The banner was changed in the EasyStore theme editor on 17 Dec 2026,
+  replacing the Secret Lair x Dune banner, and copied into the repo so a deploy
+  does not put the Dune banner back. When the banner is changed in the editor
+  again, copy its settings into both settings files.
 
 ### Best Sellers
 

@@ -25,11 +25,11 @@ class HomepageCollectionComponentTests(unittest.TestCase):
             if cls.sections[section_id]["type"] == "featured-collection"
         ]
 
-    def test_homepage_opens_with_the_dune_banner(self) -> None:
+    def test_homepage_opens_with_the_marvel_banner(self) -> None:
         banner = self.sections[self.homepage["content_for_index"][0]]
         self.assertEqual(banner["type"], "image-with-text")
         self.assertEqual(banner["settings"]["button_link"], "/collections/secret-lair")
-        self.assertIn("Secret Lair &times; Dune", banner["settings"]["rich_text"])
+        self.assertIn("Secret Lair × Marvel", banner["settings"]["rich_text"])
 
     def test_homepage_collection_sections_share_one_component_format(self) -> None:
         section_ids = self.collection_ids

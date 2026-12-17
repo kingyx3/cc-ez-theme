@@ -296,17 +296,17 @@
         },
         "1796341780931": {
           "settings": {
-            "image": "https://cdn.store-assets.com/s/1441746/f/18279181.jpg",
+            "image": "https://cdn.store-assets.com/s/1441746/f/18363331.jpg",
             "eager_image": true,
             "image_width": "half",
             "subtitle": "",
             "content_title": "",
-            "rich_text": "<p style=\"margin:0 0 10px;font-size:clamp(12px,3.4vw,14px);font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#E8B45A;\">Pre-orders now open</p> <p style=\"margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,7vw,min(56px,calc(2.5vw + 24px)));line-height:1.08;letter-spacing:-0.01em;font-weight:400;color:#FBF1E0;\">Secret Lair &times; Dune</p> <p style=\"margin:0 0 18px;line-height:0;\"><span style=\"display:inline-block;width:40px;border-top:2px solid #E8B45A;\"></span></p> <p style=\"margin:0 0 12px;font-size:clamp(15px,4.6vw,24px);line-height:1.35;font-weight:500;color:#FBF1E0;text-wrap:balance;\">Every drop, on its own or in our <span style=\"color:#F2C063;font-weight:600;white-space:nowrap;\"><em>Actually</em> Everything Bundle</span>.</p> <p style=\"margin:0 0 28px;font-size:clamp(13px,3.6vw,16px);line-height:1.45;font-weight:500;color:rgba(251,241,224,0.8);text-wrap:balance;\">Stocks secured, ETA to be confirmed. Orders ship once stock arrives.</p>",
+            "rich_text": "<p style=\"margin:0 0 10px;font-size:clamp(12px,3.4vw,14px);font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#6FD07A;white-space:nowrap;\">Secret Lair × Marvel</p> <p style=\"margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,7vw,min(56px,calc(2.5vw + 24px)));line-height:1.08;letter-spacing:-0.01em;font-weight:400;color:#EAF3E2;\">Doomsday is here.</p> <p style=\"margin:0 0 18px;line-height:0;\"><span style=\"display:inline-block;width:40px;border-top:2px solid #6FD07A;\"></span></p> <p style=\"margin:0 0 12px;font-size:clamp(15px,4.6vw,24px);line-height:1.35;font-weight:500;color:#EAF3E2;text-wrap:balance;\">Three drops, or <span style=\"color:#8FE39A;font-weight:600;white-space:nowrap;\">all six in one bundle</span>.</p> <p style=\"margin:0 0 28px;font-size:clamp(13px,3.6vw,16px);line-height:1.45;font-weight:500;color:rgba(234,243,226,0.8);text-wrap:balance;\">Pre-order. Orders ship once stock arrives.</p>",
             "button_label": "Pre-order now",
             "button_link": "/collections/secret-lair",
             "image_position": "left",
-            "background_color": "#1F0F06",
-            "text_color": "#FBF1E0"
+            "background_color": "#04150B",
+            "text_color": "#EAF3E2"
           },
           "type": "image-with-text"
         }
