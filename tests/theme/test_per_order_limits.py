@@ -88,12 +88,8 @@ class PerOrderLimitTests(unittest.TestCase):
             "'mtg-nauctis-preorder-dec26', order_limit_maximum: 1 %}",
             config,
         )
-        # The 12.12 Sale terms page is 1 per order.
-        self.assertIn(
-            "{% include 'per-order-limit-row', order_limit_handle: "
-            "'12-12-sale-2026', order_limit_maximum: 1 %}",
-            config,
-        )
+        # The 12.12 Sale has ended; its terms page has no per-order limit.
+        self.assertNotIn("'12-12-sale-2026'", config)
         # Both Marvel Gift free-gift covers are 1 per order.
         for gift_handle in (
             "free-gift-avengers-armageddon-1-foil-cover",
