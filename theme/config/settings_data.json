@@ -112,11 +112,19 @@
                 "image": "https://cdn.store-assets.com/s/943101/f/8656462.png",
                 "text": "Authentic products"
               }
+            },
+            "main-product-ip2s399w2ya-0xd1edj": {
+              "type": "text",
+              "settings": {
+                "image": "https://cdn.store-assets.com/s/1441746/f/18409696.png",
+                "text": "Tracked and insured delivery"
+              }
             }
           },
           "blocks_order": [
             "main-product-bok5afngub5-ooz1xoo",
-            "main-product-0wkbnnri6s7r-budfnl"
+            "main-product-0wkbnnri6s7r-budfnl",
+            "main-product-ip2s399w2ya-0xd1edj"
           ]
         },
         "footer": {
