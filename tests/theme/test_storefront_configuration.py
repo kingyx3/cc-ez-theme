@@ -27,17 +27,18 @@ class StorefrontConfigurationTests(unittest.TestCase):
             self.editor_settings_path.read_text(encoding="utf-8"),
         )
 
-    def test_header_announcement_promotes_fill_your_stockings_free_shipping(self) -> None:
+    def test_header_announcement_promotes_japanese_mtg_store_credit(self) -> None:
         header_settings = self.sections["header"]["settings"]
         self.assertTrue(header_settings["message"])
         # header.liquid adds the arrow after a linked message, so the text has none.
         self.assertEqual(
             header_settings["message_text"],
-            "Add a Fill Your Stockings booster bundle, and your whole order ships free!",
+            # cc-promo-ends:2027-01-31
+            "Up to 39% back in store credit on Japanese MTG, all January",
         )
         self.assertEqual(
             header_settings["message_link"],
-            "https://cardboard.sg/collections/feature-on-homepage",
+            "https://cardboard.sg/collections/japanese-mtg",
         )
 
     def test_product_page_does_not_advertise_worldwide_shipping(self) -> None:
@@ -614,11 +615,11 @@ class StorefrontConfigurationTests(unittest.TestCase):
 
         expected_shortcuts = (
             ("/collections/marvel-collection", "Marvel Collection"),
+            ("/collections/japanese-mtg", "Japanese MTG"),
             ("/collections/nauctis-the-sunken-realm", "Nauctis"),
             ("/collections/star-trek", "Star Trek"),
             ("/collections/secret-lair", "Secret Lair"),
             ("/collections/pokemon", "Pokemon TCG"),
-            ("/collections/accessories", "Accessories"),
             ("/pages/about-us", "About Us"),
         )
         shortcut_positions = []
@@ -629,6 +630,7 @@ class StorefrontConfigurationTests(unittest.TestCase):
             self.assertNotIn(href_markup, header)
             shortcut_positions.append(top_links.index(href_markup))
         self.assertEqual(shortcut_positions, sorted(shortcut_positions))
+        self.assertNotIn('href="/collections/accessories"', top_links)
         self.assertNotIn('href="/collections/10-10-sale"', top_links)
         self.assertNotIn("Crack-a-Pack", header)
         self.assertNotIn("Crack-a-Pack", top_links)
