@@ -210,13 +210,13 @@ If `EASYSTORE_ADMIN_TOKEN`, `EASYSTORE_POD_ID` or `EASYSTORE_STORE_DOMAIN` is mi
 - [ ] EasyStore Edit source shows populated runtime directories.
 - [ ] The theme renders, whether checked as the published storefront or as an unpublished preview.
 - [ ] Best Sellers shows two rows of three products on desktop; Nauctis, Star Trek, Reality Fracture, The Hobbit, and Strixhaven each show one row of three.
-- [ ] The announcement bar reads "Add a Fill Your Stockings booster bundle, and your whole order ships free!" and links to `/collections/feature-on-homepage` (Best Sellers).
+- [ ] The announcement bar reads "Up to 39% back in store credit on Japanese MTG, all January" and links to `/collections/japanese-mtg`. The promo ends 31 January 2027 (`cc-promo-ends:2027-01-31`).
 - [ ] The Marvel Super Heroes campaign banner is absent from the homepage.
 - [ ] Homepage product cards do not show the orange quick-add button.
 - [ ] Product titles use available card width on desktop and mobile.
 - [ ] Announcement hover/focus contrast is readable.
 - [ ] Search history and the mobile drawer work with keyboard and pointer input.
-- [ ] Desktop and mobile navigation show a Browse collection dropdown before Marvel Collection, Nauctis, Star Trek, Secret Lair, Pokemon TCG, Accessories, and About Us.
+- [ ] Desktop and mobile navigation show a Browse collection dropdown before Marvel Collection, Japanese MTG, Nauctis, Star Trek, Secret Lair, Pokemon TCG, and About Us. Accessories is reached from Browse.
 - [ ] Hovering or focusing a parent collection in the desktop Browse menu reveals its child collection flyout.
 - [ ] The footer shows Follow us and Contact Us, with no payment or quick-link blocks.
 - [ ] The Terms of Service footer link opens `https://cardboard.sg/pages/terms-of-service`.

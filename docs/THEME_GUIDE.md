@@ -377,11 +377,11 @@ the desktop and mobile menus:
 
 1. Browse (EasyStore product collection hierarchy)
 2. Marvel Collection (`/collections/marvel-collection`)
-3. Nauctis (`/collections/nauctis-the-sunken-realm`)
-4. Star Trek (`/collections/star-trek`)
-5. Secret Lair (`/collections/secret-lair`)
-6. Pokemon TCG (`/collections/pokemon`)
-7. Accessories (`/collections/accessories`)
+3. Japanese MTG (`/collections/japanese-mtg`)
+4. Nauctis (`/collections/nauctis-the-sunken-realm`)
+5. Star Trek (`/collections/star-trek`)
+6. Secret Lair (`/collections/secret-lair`)
+7. Pokemon TCG (`/collections/pokemon`)
 8. About Us (`/pages/about-us`)
 
 About Us is pushed to the right edge of the desktop navigation area. The
